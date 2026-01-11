@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Simple Calculator</title>
+    <link rel="stylesheet" href="../src/Calculator.css">
+
+</head>
+<body>
+    
+    <div class="container">
+        <div class="calculator">
+           
+        <form>
+            <div class="display">
+                <input type="text" name="display">
+            </div>
+            <div>                                                                                       
+                <input type="button" value="AC" onclick="display.value=''; resultShown=false;" class="operator">          
+                <input type="button" value="DE" onclick="display.value = display.value.slice(0,-1)" class="operator">
+
+                <input type="button" value="." onclick="addValue('.')" class="operator">
+                <input type="button" value="/" onclick="addValue('/') " class="operator">
+                  
+            </div> 
+
+             <div>                                                    
+               <input type="button" value="7" onclick="addValue('7')">
+               <input type="button" value="8" onclick="addValue('8')">
+               <input type="button" value="9" onclick="addValue('9')">
+                <input type="button" value="*" onclick="addValue('*')" class="operator">              
+            </div>
+
+             <div>
+               <input type="button" value="4" onclick="addValue('4')">
+               <input type="button" value="5" onclick="addValue('5')">
+               <input type="button" value="6" onclick="addValue('6')">  
+               <input type="button" value="-" onclick="addValue('-')" class="operator">         
+            </div>
+
+            <div>
+               <input type="button" value="1" onclick="addValue('1')">
+               <input type="button" value="2" onclick="addValue('2')">
+               <input type="button" value="3" onclick="addValue('3')">
+               <input type="button" value="+" onclick="addValue('+')" class="operator">
+            </div>
+            
+           <div>
+               <input type="button" value="0" onclick="addValue('0')">
+               <input type="button" value="00" onclick="addValue('0')">
+               <input type="button" value="=" onclick="calculate()" class="operator">
+   
+           </div>
+            
+        </form>
+    </div>
+</div>
+</body>
+<script>
+    let display = document.querySelector("input[name='display']");
+
+    let resultShown = false;
+
+    function addValue(val) {
+        if (resultShown) {
+            display.value = val;
+            resultShown = false;
+        } else {
+            display.value += val;
+        }
+    }
+
+    function calculate() {
+        display.value = eval(display.value);
+        resultShown = true;
+    }
+</script>
+
+</html>
+ 
